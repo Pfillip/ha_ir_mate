@@ -1,0 +1,115 @@
+# ESPHome firmware for the Seeed Studio XIAO IR Mate, made for the
+# IR Mate integration: https://github.com/Pfillip/ha_ir_mate
+#
+# Needs these entries in your ESPHome secrets.yaml:
+#   wifi_ssid, wifi_password, api_key, ota_password, ap_password
+
+esphome:
+  name: ir-mate
+  friendly_name: IR Mate
+
+esp32:
+  board: seeed_xiao_esp32c3
+  framework:
+    type: arduino
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+  actions:
+    # Sends raw timings. Home Assistant calls it esphome.ir_mate_send_raw
+    - action: send_raw
+      variables:
+        code: int[]
+      then:
+        - remote_transmitter.transmit_raw:
+            code: !lambda 'return code;'
+            carrier_frequency: 38kHz
+        - script.execute: vibrate_short
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Fallback hotspot in case the Wi-Fi connection fails
+  ap:
+    ssid: "IR-Mate Fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+# Three IR LEDs
+remote_transmitter:
+  pin: GPIO3
+  carrier_duty_percent: 50%
+
+# IR receiver: every signal is reported to Home Assistant
+remote_receiver:
+  pin:
+    number: GPIO4
+    inverted: true
+  dump: raw
+  # Raise this if long signals (air conditioners) arrive in pieces:
+  # idle: 25ms
+  on_raw:
+    then:
+      - homeassistant.event:
+          event: esphome.ir_received
+          data:
+            raw: !lambda |-
+              std::string s = "";
+              for (auto v : x) s += std::to_string(v) + ",";
+              return s;
+
+button:
+  - platform: restart
+    id: restart_device
+    name: "Restart"
+
+binary_sensor:
+  # Reset button: hold for 2 seconds to restart
+  - platform: gpio
+    pin:
+      number: GPIO2
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    name: "Reset button"
+    on_multi_click:
+      - timing:
+          - ON for at least 2s
+        then:
+          - button.press: restart_device
+
+  # Touch sensor: fires the event esphome.ir_mate_touch
+  - platform: gpio
+    pin:
+      number: GPIO5
+      mode:
+        input: true
+        pulldown: true
+    name: "Touch"
+    on_press:
+      then:
+        - script.execute: vibrate_short
+        - homeassistant.event:
+            event: esphome.ir_mate_touch
+
+output:
+  # Vibration motor
+  - platform: gpio
+    pin: GPIO6
+    id: vib_motor
+
+script:
+  - id: vibrate_short
+    then:
+      - output.turn_on: vib_motor
+      - delay: 120ms
+      - output.turn_off: vib_motor
