@@ -1,0 +1,403 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IR Mate",
+        "data": {
+          "action": "ESPHome send action",
+          "device_id": "ESPHome device"
+        },
+        "data_description": {
+          "action": "The action that takes raw timings, e.g. seeed_xiao_esp32c3_send_raw.",
+          "device_id": "Only signals received by this device are used. Empty: from any device."
+        }
+      },
+      "reconfigure": {
+        "title": "IR Mate",
+        "data": {
+          "action": "ESPHome send action",
+          "device_id": "ESPHome device"
+        },
+        "data_description": {
+          "action": "The action that takes raw timings, e.g. seeed_xiao_esp32c3_send_raw.",
+          "device_id": "Only signals received by this device are used. Empty: from any device."
+        }
+      }
+    },
+    "error": {
+      "action_not_found": "This ESPHome action does not exist. Is the device online?"
+    },
+    "abort": {
+      "already_configured": "Already set up.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "config_subentries": {
+    "command": {
+      "entry_type": "Command",
+      "initiate_flow": {
+        "user": "Learn command",
+        "reconfigure": "Edit command"
+      },
+      "progress": {
+        "waiting": "Point the remote at the IR Mate and press the key once, briefly. Waiting 30 seconds."
+      },
+      "step": {
+        "learn": {
+          "title": "Press the key now"
+        },
+        "timeout": {
+          "title": "Nothing received",
+          "description": "No signal arrived. Check that the IR Mate is online and that the event esphome.ir_received fires.",
+          "menu_options": {
+            "learn": "Try again",
+            "raw": "Enter raw data"
+          }
+        },
+        "learned": {
+          "title": "Signal received",
+          "description": "{length} timings. Test it, or save it.",
+          "menu_options": {
+            "test": "Test (send)",
+            "raw": "Edit raw data",
+            "save": "Save",
+            "learn": "Learn again"
+          }
+        },
+        "raw": {
+          "title": "Raw data",
+          "description": "Times in microseconds, separated by commas. Positive is a pulse, negative a pause. The first value must be positive.",
+          "data": {
+            "code": "Raw data"
+          }
+        },
+        "save": {
+          "title": "Save command",
+          "data": {
+            "name": "Name",
+            "repeat": "Send how many times"
+          },
+          "data_description": {
+            "repeat": "Raise this if the device reacts unreliably (Sony needs 3)."
+          }
+        }
+      },
+      "error": {
+        "name_taken": "This name is empty or already used.",
+        "invalid_code": "Only whole numbers, not 0, starting with a positive one."
+      },
+      "abort": {
+        "not_loaded": "The IR Mate entry is not loaded.",
+        "send_failed": "Sending failed. Is the IR Mate online?",
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "light": {
+      "entry_type": "Light",
+      "initiate_flow": {
+        "user": "Add light",
+        "reconfigure": "Edit"
+      },
+      "step": {
+        "user": {
+          "title": "Add light",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "on": "On",
+            "off": "Off",
+            "toggle": "Toggle (one key for on and off)",
+            "brightness_up": "Brighter",
+            "brightness_down": "Darker",
+            "effects": "Effects or colours",
+            "steps": "Number of brightness steps",
+            "state_entity": "Real state from (optional)"
+          },
+          "data_description": {
+            "steps": "Presses from darkest to brightest.",
+            "state_entity": "For example a power plug sensor. A sensor counts as on above 0."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "on": "On",
+            "off": "Off",
+            "toggle": "Toggle (one key for on and off)",
+            "brightness_up": "Brighter",
+            "brightness_down": "Darker",
+            "effects": "Effects or colours",
+            "steps": "Number of brightness steps",
+            "state_entity": "Real state from (optional)"
+          },
+          "data_description": {
+            "steps": "Presses from darkest to brightest.",
+            "state_entity": "For example a power plug sensor. A sensor counts as on above 0."
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Assign On and Off, or Toggle.",
+        "needs_command": "Assign at least one command."
+      },
+      "abort": {
+        "no_commands": "Learn a command first.",
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "switch": {
+      "entry_type": "Switch",
+      "initiate_flow": {
+        "user": "Add switch",
+        "reconfigure": "Edit"
+      },
+      "step": {
+        "user": {
+          "title": "Add switch",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "on": "On",
+            "off": "Off",
+            "toggle": "Toggle (one key for on and off)",
+            "state_entity": "Real state from (optional)"
+          },
+          "data_description": {
+            "state_entity": "For example a power plug sensor. A sensor counts as on above 0."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "on": "On",
+            "off": "Off",
+            "toggle": "Toggle (one key for on and off)",
+            "state_entity": "Real state from (optional)"
+          },
+          "data_description": {
+            "state_entity": "For example a power plug sensor. A sensor counts as on above 0."
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Assign On and Off, or Toggle.",
+        "needs_command": "Assign at least one command."
+      },
+      "abort": {
+        "no_commands": "Learn a command first.",
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "fan": {
+      "entry_type": "Fan",
+      "initiate_flow": {
+        "user": "Add fan",
+        "reconfigure": "Edit"
+      },
+      "step": {
+        "user": {
+          "title": "Add fan",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "on": "On",
+            "off": "Off",
+            "toggle": "Toggle (one key for on and off)",
+            "speed_1": "Speed 1",
+            "speed_2": "Speed 2",
+            "speed_3": "Speed 3",
+            "speed_4": "Speed 4",
+            "speed_up": "Faster",
+            "speed_down": "Slower",
+            "oscillate": "Oscillate",
+            "steps": "Number of speed levels",
+            "state_entity": "Real state from (optional)"
+          },
+          "data_description": {
+            "steps": "Only used with Faster/Slower.",
+            "state_entity": "For example a power plug sensor. A sensor counts as on above 0."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "on": "On",
+            "off": "Off",
+            "toggle": "Toggle (one key for on and off)",
+            "speed_1": "Speed 1",
+            "speed_2": "Speed 2",
+            "speed_3": "Speed 3",
+            "speed_4": "Speed 4",
+            "speed_up": "Faster",
+            "speed_down": "Slower",
+            "oscillate": "Oscillate",
+            "steps": "Number of speed levels",
+            "state_entity": "Real state from (optional)"
+          },
+          "data_description": {
+            "steps": "Only used with Faster/Slower.",
+            "state_entity": "For example a power plug sensor. A sensor counts as on above 0."
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Assign On and Off, or Toggle.",
+        "needs_command": "Assign at least one command."
+      },
+      "abort": {
+        "no_commands": "Learn a command first.",
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "cover": {
+      "entry_type": "Cover",
+      "initiate_flow": {
+        "user": "Add cover",
+        "reconfigure": "Edit"
+      },
+      "step": {
+        "user": {
+          "title": "Add cover",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "open": "Open",
+            "close": "Close",
+            "stop": "Stop"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "open": "Open",
+            "close": "Close",
+            "stop": "Stop"
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Assign On and Off, or Toggle.",
+        "needs_command": "Assign at least one command."
+      },
+      "abort": {
+        "no_commands": "Learn a command first.",
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "media_player": {
+      "entry_type": "Media player",
+      "initiate_flow": {
+        "user": "Add media player",
+        "reconfigure": "Edit"
+      },
+      "step": {
+        "user": {
+          "title": "Add media player",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "on": "On",
+            "off": "Off",
+            "toggle": "Toggle (one key for on and off)",
+            "volume_up": "Volume up",
+            "volume_down": "Volume down",
+            "mute": "Mute",
+            "play": "Play",
+            "pause": "Pause",
+            "play_pause": "Play/pause (one key)",
+            "next": "Next",
+            "previous": "Previous",
+            "sources": "Sources",
+            "state_entity": "Real state from (optional)"
+          },
+          "data_description": {
+            "state_entity": "For example a power plug sensor. A sensor counts as on above 0."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit",
+          "description": "Choose the learned commands.",
+          "data": {
+            "name": "Name",
+            "on": "On",
+            "off": "Off",
+            "toggle": "Toggle (one key for on and off)",
+            "volume_up": "Volume up",
+            "volume_down": "Volume down",
+            "mute": "Mute",
+            "play": "Play",
+            "pause": "Pause",
+            "play_pause": "Play/pause (one key)",
+            "next": "Next",
+            "previous": "Previous",
+            "sources": "Sources",
+            "state_entity": "Real state from (optional)"
+          },
+          "data_description": {
+            "state_entity": "For example a power plug sensor. A sensor counts as on above 0."
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Assign On and Off, or Toggle.",
+        "needs_command": "Assign at least one command."
+      },
+      "abort": {
+        "no_commands": "Learn a command first.",
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "pressed": "{subtype} pressed"
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "Send IR command",
+      "description": "Sends a learned command, once or several times.",
+      "fields": {
+        "count": {
+          "name": "Count",
+          "description": "How often the command is sent."
+        },
+        "delay": {
+          "name": "Pause",
+          "description": "Time between two transmissions."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "flip_state": {
+        "name": "Correct state"
+      }
+    },
+    "event": {
+      "key_press": {
+        "name": "Key press"
+      }
+    }
+  },
+  "exceptions": {
+    "action_missing": {
+      "message": "The action {action} is not available. Is the IR Mate online?"
+    },
+    "not_a_command": {
+      "message": "Pick the button of a learned command."
+    },
+    "unknown_command": {
+      "message": "No command is assigned for this."
+    }
+  }
+}

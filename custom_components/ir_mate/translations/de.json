@@ -1,0 +1,403 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IR Mate",
+        "data": {
+          "action": "ESPHome-Sendeaktion",
+          "device_id": "ESPHome-Gerät"
+        },
+        "data_description": {
+          "action": "Die Aktion, die Rohdaten sendet, z. B. seeed_xiao_esp32c3_send_raw.",
+          "device_id": "Nur Signale dieses Geräts werden verwendet. Leer: von jedem Gerät."
+        }
+      },
+      "reconfigure": {
+        "title": "IR Mate",
+        "data": {
+          "action": "ESPHome-Sendeaktion",
+          "device_id": "ESPHome-Gerät"
+        },
+        "data_description": {
+          "action": "Die Aktion, die Rohdaten sendet, z. B. seeed_xiao_esp32c3_send_raw.",
+          "device_id": "Nur Signale dieses Geräts werden verwendet. Leer: von jedem Gerät."
+        }
+      }
+    },
+    "error": {
+      "action_not_found": "Diese ESPHome-Aktion gibt es nicht. Ist das Gerät online?"
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet.",
+      "reconfigure_successful": "Gespeichert."
+    }
+  },
+  "config_subentries": {
+    "command": {
+      "entry_type": "Befehl",
+      "initiate_flow": {
+        "user": "Befehl anlernen",
+        "reconfigure": "Befehl bearbeiten"
+      },
+      "progress": {
+        "waiting": "Richte die Fernbedienung auf den IR Mate und drücke die Taste einmal kurz. Ich warte 30 Sekunden."
+      },
+      "step": {
+        "learn": {
+          "title": "Jetzt Taste drücken"
+        },
+        "timeout": {
+          "title": "Nichts empfangen",
+          "description": "Es kam kein Signal an. Prüfe, ob der IR Mate online ist und das Ereignis esphome.ir_received ausgelöst wird.",
+          "menu_options": {
+            "learn": "Noch einmal versuchen",
+            "raw": "Rohdaten eingeben"
+          }
+        },
+        "learned": {
+          "title": "Signal empfangen",
+          "description": "{length} Werte. Teste das Signal oder speichere es.",
+          "menu_options": {
+            "test": "Testen (senden)",
+            "raw": "Rohdaten bearbeiten",
+            "save": "Speichern",
+            "learn": "Neu anlernen"
+          }
+        },
+        "raw": {
+          "title": "Rohdaten",
+          "description": "Zeiten in Mikrosekunden, durch Komma getrennt. Positiv ist ein Puls, negativ eine Pause. Der erste Wert muss positiv sein.",
+          "data": {
+            "code": "Rohdaten"
+          }
+        },
+        "save": {
+          "title": "Befehl speichern",
+          "data": {
+            "name": "Name",
+            "repeat": "Wie oft senden"
+          },
+          "data_description": {
+            "repeat": "Erhöhen, wenn das Gerät unzuverlässig reagiert (Sony braucht 3)."
+          }
+        }
+      },
+      "error": {
+        "name_taken": "Der Name ist leer oder schon vergeben.",
+        "invalid_code": "Nur ganze Zahlen ungleich 0, die erste positiv."
+      },
+      "abort": {
+        "not_loaded": "Der IR-Mate-Eintrag ist nicht geladen.",
+        "send_failed": "Senden fehlgeschlagen. Ist der IR Mate online?",
+        "reconfigure_successful": "Gespeichert."
+      }
+    },
+    "light": {
+      "entry_type": "Licht",
+      "initiate_flow": {
+        "user": "Licht hinzufügen",
+        "reconfigure": "Bearbeiten"
+      },
+      "step": {
+        "user": {
+          "title": "Licht hinzufügen",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "on": "An",
+            "off": "Aus",
+            "toggle": "Umschalten (eine Taste für An und Aus)",
+            "brightness_up": "Heller",
+            "brightness_down": "Dunkler",
+            "effects": "Effekte oder Farben",
+            "steps": "Anzahl Helligkeitsstufen",
+            "state_entity": "Echter Zustand aus (optional)"
+          },
+          "data_description": {
+            "steps": "So viele Tastendrücke sind es von ganz dunkel bis ganz hell.",
+            "state_entity": "Zum Beispiel ein Sensor einer Messsteckdose. Ein Sensor gilt über 0 als an."
+          }
+        },
+        "reconfigure": {
+          "title": "Bearbeiten",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "on": "An",
+            "off": "Aus",
+            "toggle": "Umschalten (eine Taste für An und Aus)",
+            "brightness_up": "Heller",
+            "brightness_down": "Dunkler",
+            "effects": "Effekte oder Farben",
+            "steps": "Anzahl Helligkeitsstufen",
+            "state_entity": "Echter Zustand aus (optional)"
+          },
+          "data_description": {
+            "steps": "So viele Tastendrücke sind es von ganz dunkel bis ganz hell.",
+            "state_entity": "Zum Beispiel ein Sensor einer Messsteckdose. Ein Sensor gilt über 0 als an."
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Weise An und Aus zu, oder Umschalten.",
+        "needs_command": "Weise mindestens einen Befehl zu."
+      },
+      "abort": {
+        "no_commands": "Lerne zuerst einen Befehl an.",
+        "reconfigure_successful": "Gespeichert."
+      }
+    },
+    "switch": {
+      "entry_type": "Schalter",
+      "initiate_flow": {
+        "user": "Schalter hinzufügen",
+        "reconfigure": "Bearbeiten"
+      },
+      "step": {
+        "user": {
+          "title": "Schalter hinzufügen",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "on": "An",
+            "off": "Aus",
+            "toggle": "Umschalten (eine Taste für An und Aus)",
+            "state_entity": "Echter Zustand aus (optional)"
+          },
+          "data_description": {
+            "state_entity": "Zum Beispiel ein Sensor einer Messsteckdose. Ein Sensor gilt über 0 als an."
+          }
+        },
+        "reconfigure": {
+          "title": "Bearbeiten",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "on": "An",
+            "off": "Aus",
+            "toggle": "Umschalten (eine Taste für An und Aus)",
+            "state_entity": "Echter Zustand aus (optional)"
+          },
+          "data_description": {
+            "state_entity": "Zum Beispiel ein Sensor einer Messsteckdose. Ein Sensor gilt über 0 als an."
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Weise An und Aus zu, oder Umschalten.",
+        "needs_command": "Weise mindestens einen Befehl zu."
+      },
+      "abort": {
+        "no_commands": "Lerne zuerst einen Befehl an.",
+        "reconfigure_successful": "Gespeichert."
+      }
+    },
+    "fan": {
+      "entry_type": "Ventilator",
+      "initiate_flow": {
+        "user": "Ventilator hinzufügen",
+        "reconfigure": "Bearbeiten"
+      },
+      "step": {
+        "user": {
+          "title": "Ventilator hinzufügen",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "on": "An",
+            "off": "Aus",
+            "toggle": "Umschalten (eine Taste für An und Aus)",
+            "speed_1": "Stufe 1",
+            "speed_2": "Stufe 2",
+            "speed_3": "Stufe 3",
+            "speed_4": "Stufe 4",
+            "speed_up": "Schneller",
+            "speed_down": "Langsamer",
+            "oscillate": "Schwenken",
+            "steps": "Anzahl Stufen",
+            "state_entity": "Echter Zustand aus (optional)"
+          },
+          "data_description": {
+            "steps": "Nur für Schneller/Langsamer.",
+            "state_entity": "Zum Beispiel ein Sensor einer Messsteckdose. Ein Sensor gilt über 0 als an."
+          }
+        },
+        "reconfigure": {
+          "title": "Bearbeiten",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "on": "An",
+            "off": "Aus",
+            "toggle": "Umschalten (eine Taste für An und Aus)",
+            "speed_1": "Stufe 1",
+            "speed_2": "Stufe 2",
+            "speed_3": "Stufe 3",
+            "speed_4": "Stufe 4",
+            "speed_up": "Schneller",
+            "speed_down": "Langsamer",
+            "oscillate": "Schwenken",
+            "steps": "Anzahl Stufen",
+            "state_entity": "Echter Zustand aus (optional)"
+          },
+          "data_description": {
+            "steps": "Nur für Schneller/Langsamer.",
+            "state_entity": "Zum Beispiel ein Sensor einer Messsteckdose. Ein Sensor gilt über 0 als an."
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Weise An und Aus zu, oder Umschalten.",
+        "needs_command": "Weise mindestens einen Befehl zu."
+      },
+      "abort": {
+        "no_commands": "Lerne zuerst einen Befehl an.",
+        "reconfigure_successful": "Gespeichert."
+      }
+    },
+    "cover": {
+      "entry_type": "Rollo",
+      "initiate_flow": {
+        "user": "Rollo hinzufügen",
+        "reconfigure": "Bearbeiten"
+      },
+      "step": {
+        "user": {
+          "title": "Rollo hinzufügen",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "open": "Öffnen",
+            "close": "Schließen",
+            "stop": "Stopp"
+          }
+        },
+        "reconfigure": {
+          "title": "Bearbeiten",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "open": "Öffnen",
+            "close": "Schließen",
+            "stop": "Stopp"
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Weise An und Aus zu, oder Umschalten.",
+        "needs_command": "Weise mindestens einen Befehl zu."
+      },
+      "abort": {
+        "no_commands": "Lerne zuerst einen Befehl an.",
+        "reconfigure_successful": "Gespeichert."
+      }
+    },
+    "media_player": {
+      "entry_type": "Media-Player",
+      "initiate_flow": {
+        "user": "Media-Player hinzufügen",
+        "reconfigure": "Bearbeiten"
+      },
+      "step": {
+        "user": {
+          "title": "Media-Player hinzufügen",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "on": "An",
+            "off": "Aus",
+            "toggle": "Umschalten (eine Taste für An und Aus)",
+            "volume_up": "Lauter",
+            "volume_down": "Leiser",
+            "mute": "Stumm",
+            "play": "Wiedergabe",
+            "pause": "Pause",
+            "play_pause": "Wiedergabe/Pause (eine Taste)",
+            "next": "Weiter",
+            "previous": "Zurück",
+            "sources": "Quellen",
+            "state_entity": "Echter Zustand aus (optional)"
+          },
+          "data_description": {
+            "state_entity": "Zum Beispiel ein Sensor einer Messsteckdose. Ein Sensor gilt über 0 als an."
+          }
+        },
+        "reconfigure": {
+          "title": "Bearbeiten",
+          "description": "Wähle die angelernten Befehle aus.",
+          "data": {
+            "name": "Name",
+            "on": "An",
+            "off": "Aus",
+            "toggle": "Umschalten (eine Taste für An und Aus)",
+            "volume_up": "Lauter",
+            "volume_down": "Leiser",
+            "mute": "Stumm",
+            "play": "Wiedergabe",
+            "pause": "Pause",
+            "play_pause": "Wiedergabe/Pause (eine Taste)",
+            "next": "Weiter",
+            "previous": "Zurück",
+            "sources": "Quellen",
+            "state_entity": "Echter Zustand aus (optional)"
+          },
+          "data_description": {
+            "state_entity": "Zum Beispiel ein Sensor einer Messsteckdose. Ein Sensor gilt über 0 als an."
+          }
+        }
+      },
+      "error": {
+        "needs_power": "Weise An und Aus zu, oder Umschalten.",
+        "needs_command": "Weise mindestens einen Befehl zu."
+      },
+      "abort": {
+        "no_commands": "Lerne zuerst einen Befehl an.",
+        "reconfigure_successful": "Gespeichert."
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "pressed": "{subtype} gedrückt"
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "IR-Befehl senden",
+      "description": "Sendet einen angelernten Befehl, einmal oder mehrmals.",
+      "fields": {
+        "count": {
+          "name": "Anzahl",
+          "description": "Wie oft der Befehl gesendet wird."
+        },
+        "delay": {
+          "name": "Pause",
+          "description": "Zeit zwischen zwei Sendungen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "flip_state": {
+        "name": "Zustand korrigieren"
+      }
+    },
+    "event": {
+      "key_press": {
+        "name": "Tastendruck"
+      }
+    }
+  },
+  "exceptions": {
+    "action_missing": {
+      "message": "Die Aktion {action} ist nicht verfügbar. Ist der IR Mate online?"
+    },
+    "not_a_command": {
+      "message": "Wähle den Knopf eines angelernten Befehls."
+    },
+    "unknown_command": {
+      "message": "Dafür ist kein Befehl zugewiesen."
+    }
+  }
+}
