@@ -12,6 +12,9 @@
 
 ![Dashboard with a lamp, a TV and learned keys](docs/images/dashboard.png)
 
+> [!WARNING]
+> **Use at your own risk.** This project replaces the firmware of your device. Flashing can damage the device, make it unusable or void its warranty. The author accepts no liability for any damage, data loss or other consequences. See the full [disclaimer](#%EF%B8%8F-disclaimer).
+
 ## ✨ Features
 
 - 📡 **Learn any key** in the UI, test it right away and edit the raw data if needed
@@ -45,6 +48,9 @@ The IR Mate ships with Seeed's own firmware. This integration needs the ESPHome 
 | Reset button | GPIO2 | hold 2 s to restart |
 
 ### Flash the firmware
+
+> [!CAUTION]
+> You flash the firmware at your own risk. It replaces the manufacturer's firmware.
 
 1. Install **ESPHome Device Builder** (Settings → Add-ons) and open it.
 2. Open **Secrets** (top right) and add:
@@ -193,6 +199,18 @@ Sending a command this way does not change the state of lights or switches, use 
 python -m unittest discover tests
 ```
 
+## ⚖️ Disclaimer
+
+This is a private hobby project, provided **as is**, without warranty of any kind. You use the integration, the firmware and these instructions **entirely at your own risk**. As far as the law permits, the author is not liable for any damage or loss, including but not limited to:
+
+- a damaged or unusable IR Mate or other hardware, or a voided warranty
+- devices that are switched on, off or changed unexpectedly or not at all
+- data loss or other direct or indirect damage
+
+Do not rely on IR control for anything where a failure could harm people or property, such as heaters or other safety relevant devices. Check the firmware before you flash it.
+
+This project is not affiliated with or endorsed by Seeed Studio, ESPHome or Home Assistant. All trademarks belong to their owners.
+
 ## 📄 License
 
-[MIT](LICENSE). Not affiliated with Seeed Studio.
+[MIT](LICENSE)

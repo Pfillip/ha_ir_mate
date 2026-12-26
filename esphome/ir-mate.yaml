@@ -1,6 +1,9 @@
 # ESPHome firmware for the Seeed Studio XIAO IR Mate, made for the
 # IR Mate integration: https://github.com/Pfillip/ha_ir_mate
 #
+# USE AT YOUR OWN RISK. No warranty and no liability for damage to the device
+# or anything else. See the disclaimer in the README.
+#
 # Needs these entries in your ESPHome secrets.yaml:
 #   wifi_ssid, wifi_password, api_key, ota_password, ap_password
 
