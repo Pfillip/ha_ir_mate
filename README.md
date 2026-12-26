@@ -94,16 +94,20 @@ The LEDs need a view of the devices you want to control (a reflective wall helps
 
 ## 2️⃣ Install the integration
 
-### HACS
+<!-- ha-marketplace:exclude-start -->
+### Marketplace (HACS)
 
-[![Open your Home Assistant instance and add this repository to HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Pfillip&repository=ha_ir_mate&category=integration)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Pfillip&repository=ha_ir_mate&category=integration)
 
-1. In HACS open the menu → **Custom repositories**, add `https://github.com/Pfillip/ha_ir_mate` with type **Integration**.
-2. Download **IR Mate** and restart Home Assistant.
+The button needs Home Assistant 2026.11 or newer. On older versions use [this link for HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=Pfillip&repository=ha_ir_mate&category=integration).
+
+1. Without the button: in the Marketplace choose **Add from link** (in HACS: menu → **Custom repositories**) and enter `https://github.com/Pfillip/ha_ir_mate` as an **Integration**.
+2. Install **IR Mate** and restart Home Assistant.
 
 ### Manual
 
 Copy `custom_components/ir_mate` into the `custom_components` folder of your configuration and restart.
+<!-- ha-marketplace:exclude-end -->
 
 ### Set up
 
