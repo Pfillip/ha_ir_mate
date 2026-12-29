@@ -5,7 +5,8 @@
 <p align="center">Learn your remote controls with a Seeed Studio XIAO IR Mate and use them as real Home Assistant devices.</p>
 
 <p align="center">
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS custom repository"></a>
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Default-41BDF5.svg" alt="Available in HACS"></a>
+  <a href="https://github.com/Pfillip/ha_ir_mate/releases"><img src="https://img.shields.io/github/v/release/Pfillip/ha_ir_mate" alt="Release"></a>
   <a href="https://github.com/Pfillip/ha_ir_mate/actions/workflows/validate.yml"><img src="https://github.com/Pfillip/ha_ir_mate/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT license"></a>
 </p>
@@ -95,18 +96,23 @@ The LEDs need a view of the devices you want to control (a reflective wall helps
 ## 2️⃣ Install the integration
 
 <!-- ha-marketplace:exclude-start -->
-### Marketplace (HACS)
+### Marketplace / HACS (recommended)
 
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Pfillip&repository=ha_ir_mate&category=integration)
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Pfillip&repository=ha_ir_mate&category=integration)
 
-The button needs Home Assistant 2026.11 or newer. On older versions use [this link for HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=Pfillip&repository=ha_ir_mate&category=integration).
+The first button opens the Marketplace (Home Assistant 2026.11 and later), the second one HACS.
 
-1. Without the button: in the Marketplace choose **Add from link** (in HACS: menu → **Custom repositories**) and enter `https://github.com/Pfillip/ha_ir_mate` as an **Integration**.
-2. Install **IR Mate** and restart Home Assistant.
+Or by hand: search for **IR Mate** in the Marketplace or in HACS, download it and restart Home Assistant.
 
-### Manual
+<details>
+<summary>Manual installation</summary>
 
-Copy `custom_components/ir_mate` into the `custom_components` folder of your configuration and restart.
+1. Download the source of the [latest release](https://github.com/Pfillip/ha_ir_mate/releases/latest).
+2. Copy `custom_components/ir_mate` into the `custom_components` folder of your configuration.
+3. Restart Home Assistant.
+
+</details>
 <!-- ha-marketplace:exclude-end -->
 
 ### Set up
